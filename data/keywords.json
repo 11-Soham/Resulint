@@ -1,0 +1,474 @@
+{
+  "version": 1,
+  "default": {
+    "label": "General",
+    "must_have": [
+      "communication", "teamwork", "problem solving", "project management",
+      "analytical skills", "time management", "Microsoft Office", "adaptability"
+    ],
+    "nice_to_have": [
+      "leadership", "presentation", "customer service", "Excel", "SQL", "documentation"
+    ],
+    "levels": {
+      "fresher": ["coursework", "academic projects", "internship", "certification"],
+      "early": ["measurable impact", "ownership", "collaboration", "stakeholder"],
+      "mid": ["leadership", "strategy", "mentoring", "cross-functional"]
+    }
+  },
+  "domains": {
+    "data-analytics": {
+      "label": "Data Analytics",
+      "must_have": [
+        "SQL", "Excel", "Python", "data visualization", "dashboards", "statistics",
+        "ETL", "data cleaning", "Tableau", "Power BI"
+      ],
+      "nice_to_have": [
+        "dbt", "Snowflake", "BigQuery", "A/B testing", "regression", "pandas",
+        "stakeholder communication", "data modeling"
+      ],
+      "levels": {
+        "fresher": ["coursework", "academic projects", "Kaggle", "data analyst internship"],
+        "early": ["reporting automation", "KPI", "stakeholder", "dashboard ownership"],
+        "mid": ["data strategy", "mentoring", "data governance", "experimentation"]
+      }
+    },
+    "data-science": {
+      "label": "Data Science",
+      "must_have": [
+        "Python", "SQL", "statistics", "machine learning", "pandas", "scikit-learn",
+        "data visualization", "feature engineering", "model evaluation", "hypothesis testing"
+      ],
+      "nice_to_have": [
+        "deep learning", "NLP", "MLOps", "Spark", "A/B testing", "causal inference",
+        "time series", "recommendation systems"
+      ],
+      "levels": {
+        "fresher": ["coursework", "academic projects", "Kaggle", "research"],
+        "early": ["model deployment", "experimentation", "business impact", "stakeholder"],
+        "mid": ["model strategy", "mentoring", "production ML", "causal inference"]
+      }
+    },
+    "machine-learning": {
+      "label": "Machine Learning / AI",
+      "must_have": [
+        "Python", "PyTorch", "TensorFlow", "machine learning", "deep learning",
+        "NLP", "model training", "model evaluation", "MLOps", "transformers"
+      ],
+      "nice_to_have": [
+        "LLMs", "RAG", "vector databases", "distributed training", "computer vision",
+        "Kubernetes", "model serving", "prompt engineering"
+      ],
+      "levels": {
+        "fresher": ["coursework", "projects", "research paper", "Kaggle"],
+        "early": ["production model", "latency", "experimentation", "model monitoring"],
+        "mid": ["architecture", "mentoring", "research", "training at scale"]
+      }
+    },
+    "data-engineering": {
+      "label": "Data Engineering",
+      "must_have": [
+        "Python", "SQL", "ETL", "Airflow", "Spark", "data pipelines", "data warehouse",
+        "Kafka", "dbt", "cloud"
+      ],
+      "nice_to_have": [
+        "Snowflake", "BigQuery", "Databricks", "streaming", "data modeling",
+        "orchestration", "data quality", "Iceberg"
+      ],
+      "levels": {
+        "fresher": ["coursework", "projects", "internship", "SQL"],
+        "early": ["pipeline ownership", "data quality", "scale", "orchestration"],
+        "mid": ["data architecture", "governance", "mentoring", "reliability"]
+      }
+    },
+    "business-intelligence": {
+      "label": "Business Intelligence",
+      "must_have": [
+        "SQL", "Power BI", "Tableau", "dashboards", "data modeling", "DAX",
+        "Excel", "KPI", "reporting", "stakeholder management"
+      ],
+      "nice_to_have": [
+        "Looker", "Snowflake", "dbt", "ETL", "data governance", "forecasting",
+        "financial modeling", "row-level security"
+      ],
+      "levels": {
+        "fresher": ["coursework", "projects", "certification", "internship"],
+        "early": ["dashboard ownership", "automation", "stakeholder", "KPI"],
+        "mid": ["BI strategy", "governance", "mentoring", "semantic layer"]
+      }
+    },
+    "frontend": {
+      "label": "Frontend Development",
+      "must_have": [
+        "JavaScript", "TypeScript", "HTML", "CSS", "React", "responsive design",
+        "Git", "REST APIs", "accessibility", "browser devtools"
+      ],
+      "nice_to_have": [
+        "Next.js", "Vue", "testing", "web performance", "design systems",
+        "WebGL", "state management", "CI/CD"
+      ],
+      "levels": {
+        "fresher": ["projects", "portfolio", "coursework", "internship"],
+        "early": ["component ownership", "performance", "testing", "code review"],
+        "mid": ["frontend architecture", "design systems", "mentoring", "accessibility"]
+      }
+    },
+    "backend": {
+      "label": "Backend Development",
+      "must_have": [
+        "Python", "Java", "Node.js", "SQL", "REST APIs", "databases", "Docker",
+        "Git", "authentication", "caching"
+      ],
+      "nice_to_have": [
+        "microservices", "GraphQL", "Redis", "Kafka", "Kubernetes", "system design",
+        "observability", "message queues"
+      ],
+      "levels": {
+        "fresher": ["projects", "APIs", "coursework", "internship"],
+        "early": ["service ownership", "scale", "testing", "on-call"],
+        "mid": ["architecture", "reliability", "mentoring", "distributed systems"]
+      }
+    },
+    "full-stack": {
+      "label": "Full-Stack Development",
+      "must_have": [
+        "JavaScript", "TypeScript", "React", "Node.js", "SQL", "REST APIs",
+        "HTML", "CSS", "Git", "deployment"
+      ],
+      "nice_to_have": [
+        "Next.js", "PostgreSQL", "Docker", "AWS", "testing", "GraphQL",
+        "authentication", "CI/CD"
+      ],
+      "levels": {
+        "fresher": ["projects", "portfolio", "coursework", "internship"],
+        "early": ["end-to-end ownership", "performance", "testing", "deployment"],
+        "mid": ["architecture", "mentoring", "system design", "technical leadership"]
+      }
+    },
+    "mobile": {
+      "label": "Mobile App Development",
+      "must_have": [
+        "Swift", "Kotlin", "Flutter", "React Native", "mobile UI", "REST APIs",
+        "Git", "app store", "testing", "offline storage"
+      ],
+      "nice_to_have": [
+        "Jetpack Compose", "SwiftUI", "Firebase", "CI/CD", "performance profiling",
+        "push notifications", "offline sync", "accessibility"
+      ],
+      "levels": {
+        "fresher": ["apps", "projects", "coursework", "internship"],
+        "early": ["app ownership", "release", "performance", "crash analytics"],
+        "mid": ["mobile architecture", "mentoring", "scale", "platform strategy"]
+      }
+    },
+    "game-dev": {
+      "label": "Game Development",
+      "must_have": [
+        "Unity", "Unreal Engine", "C#", "C++", "game mechanics", "3D math",
+        "Git", "performance", "gameplay programming", "debugging"
+      ],
+      "nice_to_have": [
+        "shaders", "multiplayer", "physics", "animation", "mobile games",
+        "Steam", "level design", "profiling"
+      ],
+      "levels": {
+        "fresher": ["game jams", "projects", "portfolio", "coursework"],
+        "early": ["feature ownership", "optimization", "release", "playtesting"],
+        "mid": ["game architecture", "mentoring", "shipped title", "technical direction"]
+      }
+    },
+    "embedded-iot": {
+      "label": "Embedded / IoT",
+      "must_have": [
+        "C", "C++", "microcontrollers", "RTOS", "UART", "SPI", "I2C", "firmware",
+        "debugging", "Git"
+      ],
+      "nice_to_have": [
+        "Python", "MQTT", "ARM", "Linux", "PCB", "wireless", "power management",
+        "oscilloscope"
+      ],
+      "levels": {
+        "fresher": ["projects", "Arduino", "coursework", "internship"],
+        "early": ["firmware ownership", "testing", "power", "sensor integration"],
+        "mid": ["embedded architecture", "reliability", "mentoring", "hardware-software integration"]
+      }
+    },
+    "qa-automation": {
+      "label": "QA / Test Automation",
+      "must_have": [
+        "test automation", "Selenium", "Playwright", "Cypress", "Python", "Java",
+        "API testing", "CI/CD", "test cases", "bug tracking"
+      ],
+      "nice_to_have": [
+        "performance testing", "mobile testing", "security testing", "BDD",
+        "Docker", "test strategy", "observability", "contract testing"
+      ],
+      "levels": {
+        "fresher": ["projects", "coursework", "internship", "manual testing"],
+        "early": ["automation ownership", "coverage", "CI", "flaky tests"],
+        "mid": ["test strategy", "mentoring", "quality metrics", "release engineering"]
+      }
+    },
+    "devops-cloud": {
+      "label": "DevOps / Cloud",
+      "must_have": [
+        "AWS", "Azure", "GCP", "Docker", "Kubernetes", "Terraform", "CI/CD",
+        "Linux", "scripting", "monitoring"
+      ],
+      "nice_to_have": [
+        "Ansible", "Prometheus", "Grafana", "Helm", "networking", "cost optimization",
+        "GitOps", "service mesh"
+      ],
+      "levels": {
+        "fresher": ["projects", "certification", "labs", "internship"],
+        "early": ["pipeline ownership", "automation", "reliability", "on-call"],
+        "mid": ["platform architecture", "cloud strategy", "mentoring", "cost"]
+      }
+    },
+    "cybersecurity": {
+      "label": "Cybersecurity",
+      "must_have": [
+        "networking", "Linux", "SIEM", "vulnerability assessment", "penetration testing",
+        "firewalls", "incident response", "Python", "security frameworks", "risk"
+      ],
+      "nice_to_have": [
+        "Burp Suite", "Metasploit", "Wireshark", "cloud security", "OSCP",
+        "threat modeling", "MITRE ATT&CK", "forensics"
+      ],
+      "levels": {
+        "fresher": ["labs", "CTF", "certification", "projects"],
+        "early": ["incident handling", "assessment", "automation", "remediation"],
+        "mid": ["security architecture", "mentoring", "risk", "program management"]
+      }
+    },
+    "sre": {
+      "label": "Site Reliability Engineering",
+      "must_have": [
+        "Linux", "Kubernetes", "observability", "Prometheus", "Grafana",
+        "incident response", "SLOs", "automation", "Python", "Terraform"
+      ],
+      "nice_to_have": [
+        "golang", "distributed systems", "chaos engineering", "capacity planning",
+        "on-call", "service mesh", "load balancing", "tracing"
+      ],
+      "levels": {
+        "fresher": ["labs", "projects", "certification", "internship"],
+        "early": ["reliability ownership", "automation", "incident", "SLO"],
+        "mid": ["reliability architecture", "SLO strategy", "mentoring", "capacity"]
+      }
+    },
+    "networking": {
+      "label": "Networking",
+      "must_have": [
+        "TCP/IP", "routing", "switching", "BGP", "OSPF", "VLAN", "firewalls",
+        "Wireshark", "network security", "Cisco"
+      ],
+      "nice_to_have": [
+        "SD-WAN", "cloud networking", "Python", "automation", "load balancing",
+        "VPN", "DNS", "IPv6"
+      ],
+      "levels": {
+        "fresher": ["certification", "labs", "coursework", "internship"],
+        "early": ["network operations", "troubleshooting", "automation", "change management"],
+        "mid": ["network architecture", "scale", "mentoring", "design"]
+      }
+    },
+    "ui-ux": {
+      "label": "UI/UX Design",
+      "must_have": [
+        "Figma", "user research", "wireframes", "prototyping", "usability testing",
+        "design systems", "interaction design", "accessibility", "information architecture",
+        "user flows"
+      ],
+      "nice_to_have": [
+        "HTML/CSS", "motion design", "analytics", "service design", "WCAG",
+        "design tokens", "workshop facilitation", "content design"
+      ],
+      "levels": {
+        "fresher": ["portfolio", "case studies", "coursework", "internship"],
+        "early": ["end-to-end design", "research", "collaboration", "design system"],
+        "mid": ["design strategy", "mentoring", "design ops", "accessibility"]
+      }
+    },
+    "product-design": {
+      "label": "Product Design",
+      "must_have": [
+        "Figma", "product thinking", "user research", "prototyping", "design systems",
+        "usability testing", "collaboration", "accessibility", "user flows", "iteration"
+      ],
+      "nice_to_have": [
+        "analytics", "frontend", "motion", "workshop facilitation", "design tokens",
+        "experimentation", "service design", "content design"
+      ],
+      "levels": {
+        "fresher": ["portfolio", "case studies", "internship", "coursework"],
+        "early": ["feature ownership", "metrics", "research", "design system"],
+        "mid": ["product strategy", "mentoring", "design ops", "cross-functional leadership"]
+      }
+    },
+    "graphic-design": {
+      "label": "Graphic Design",
+      "must_have": [
+        "Adobe Photoshop", "Illustrator", "InDesign", "typography", "layout",
+        "branding", "print", "visual identity", "color theory", "composition"
+      ],
+      "nice_to_have": [
+        "Figma", "motion graphics", "After Effects", "photography", "web design",
+        "packaging", "art direction", "prepress"
+      ],
+      "levels": {
+        "fresher": ["portfolio", "projects", "coursework", "internship"],
+        "early": ["brand ownership", "production", "campaign", "art direction"],
+        "mid": ["creative direction", "mentoring", "brand strategy", "team leadership"]
+      }
+    },
+    "product-management": {
+      "label": "Product Management",
+      "must_have": [
+        "roadmaps", "user research", "prioritization", "metrics", "stakeholder management",
+        "Agile", "SQL", "A/B testing", "product strategy", "requirements"
+      ],
+      "nice_to_have": [
+        "analytics", "prototyping", "go-to-market", "pricing", "technical fluency",
+        "experimentation", "OKRs", "competitive analysis"
+      ],
+      "levels": {
+        "fresher": ["projects", "internship", "coursework", "case study"],
+        "early": ["feature ownership", "metrics", "launch", "stakeholder"],
+        "mid": ["product strategy", "leadership", "P&L", "roadmap ownership"]
+      }
+    },
+    "project-management": {
+      "label": "Project Management",
+      "must_have": [
+        "project planning", "Agile", "Scrum", "Jira", "stakeholder management",
+        "risk management", "budgeting", "scheduling", "communication", "delivery"
+      ],
+      "nice_to_have": [
+        "PMP", "Kanban", "resource planning", "vendor management", "change management",
+        "reporting", "MS Project", "governance"
+      ],
+      "levels": {
+        "fresher": ["coursework", "internship", "certification", "projects"],
+        "early": ["project ownership", "delivery", "stakeholder", "risk"],
+        "mid": ["program management", "leadership", "governance", "budget"]
+      }
+    },
+    "digital-marketing": {
+      "label": "Digital Marketing",
+      "must_have": [
+        "SEO", "SEM", "Google Analytics", "Google Ads", "content marketing",
+        "email marketing", "social media", "conversion optimization", "campaigns",
+        "copywriting"
+      ],
+      "nice_to_have": [
+        "HubSpot", "marketing automation", "A/B testing", "attribution",
+        "paid social", "CRM", "landing pages", "retention"
+      ],
+      "levels": {
+        "fresher": ["projects", "certification", "internship", "coursework"],
+        "early": ["campaign ownership", "ROI", "analytics", "conversion"],
+        "mid": ["marketing strategy", "budget", "leadership", "growth"]
+      }
+    },
+    "technical-writing": {
+      "label": "Content / Technical Writing",
+      "must_have": [
+        "technical writing", "documentation", "API docs", "Markdown",
+        "information architecture", "editing", "style guides", "user guides",
+        "content strategy", "research"
+      ],
+      "nice_to_have": [
+        "DITA", "Git", "docs-as-code", "UX writing", "diagrams", "OpenAPI",
+        "localization", "SEO"
+      ],
+      "levels": {
+        "fresher": ["writing samples", "projects", "coursework", "internship"],
+        "early": ["docs ownership", "review", "tooling", "style guide"],
+        "mid": ["documentation strategy", "mentoring", "standards", "content operations"]
+      }
+    },
+    "sales": {
+      "label": "Sales / Business Development",
+      "must_have": [
+        "lead generation", "CRM", "Salesforce", "negotiation", "pipeline management",
+        "client relationships", "cold outreach", "closing", "quota", "prospecting"
+      ],
+      "nice_to_have": [
+        "SaaS", "account management", "forecasting", "partnerships", "upselling",
+        "MEDDIC", "territory planning", "renewals"
+      ],
+      "levels": {
+        "fresher": ["internship", "projects", "coursework", "communication"],
+        "early": ["quota", "pipeline", "client ownership", "revenue"],
+        "mid": ["revenue strategy", "team leadership", "forecasting", "enterprise deals"]
+      }
+    },
+    "hr-talent": {
+      "label": "HR / Talent",
+      "must_have": [
+        "recruiting", "sourcing", "interviewing", "onboarding", "HRIS",
+        "employee relations", "talent management", "ATS", "stakeholder management",
+        "compensation"
+      ],
+      "nice_to_have": [
+        "employer branding", "people analytics", "L&D", "performance management",
+        "DEI", "HR operations", "workforce planning", "employee engagement"
+      ],
+      "levels": {
+        "fresher": ["coursework", "internship", "projects", "communication"],
+        "early": ["full-cycle recruiting", "stakeholder", "metrics", "onboarding"],
+        "mid": ["talent strategy", "leadership", "org design", "people analytics"]
+      }
+    },
+    "finance-accounting": {
+      "label": "Finance / Accounting",
+      "must_have": [
+        "financial modeling", "Excel", "accounting", "budgeting", "forecasting",
+        "financial statements", "variance analysis", "GAAP", "reconciliation",
+        "reporting"
+      ],
+      "nice_to_have": [
+        "SQL", "Power BI", "ERP", "CPA", "audit", "valuation", "tax",
+        "internal controls"
+      ],
+      "levels": {
+        "fresher": ["coursework", "internship", "certification", "projects"],
+        "early": ["close process", "reporting", "analysis", "controls"],
+        "mid": ["financial strategy", "leadership", "controls", "business partnering"]
+      }
+    },
+    "operations": {
+      "label": "Operations",
+      "must_have": [
+        "process improvement", "supply chain", "inventory", "logistics",
+        "vendor management", "KPIs", "Lean", "Six Sigma", "Excel", "scheduling"
+      ],
+      "nice_to_have": [
+        "SQL", "project management", "ERP", "forecasting", "automation",
+        "quality management", "cost reduction", "SOP"
+      ],
+      "levels": {
+        "fresher": ["coursework", "internship", "projects", "analytics"],
+        "early": ["process ownership", "metrics", "vendor", "efficiency"],
+        "mid": ["operations strategy", "leadership", "scale", "continuous improvement"]
+      }
+    },
+    "consulting": {
+      "label": "Consulting",
+      "must_have": [
+        "problem solving", "client management", "data analysis", "presentations",
+        "stakeholder management", "Excel", "PowerPoint", "business strategy",
+        "research", "communication"
+      ],
+      "nice_to_have": [
+        "SQL", "Tableau", "financial modeling", "change management",
+        "industry expertise", "market analysis", "workshop facilitation", "MBA"
+      ],
+      "levels": {
+        "fresher": ["case competitions", "internship", "coursework", "research"],
+        "early": ["workstream ownership", "client delivery", "analysis", "presentation"],
+        "mid": ["engagement leadership", "business development", "mentoring", "strategy"]
+      }
+    }
+  }
+}

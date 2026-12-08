@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main id="main">
+    <section class="page-head wrap">
+      <p class="eyebrow"><span class="eyebrow-mark">$</span> resulint --about</p>
+      <h1>How the score works.</h1>
+      <p class="page-lede">Two layers, two scores, no black box. The static layer is reproducible. The AI layer is judgment. The report keeps them separate so you can see what is measured and what is opinion.</p>
+    </section>
+
+    <div class="wrap prose-layout">
+      <article class="prose">
+        <section id="scores">
+          <h2>Two scores, on purpose</h2>
+          <p><strong>Overall score</strong> is the AI reviewer's rubric score out of 100. It weighs seven dimensions and is calibrated against the experience level you chose. It is judgment, not arithmetic.</p>
+          <p><strong>Linter score</strong> is deterministic. It is computed from measurable signals: contact paths, section coverage, page length, quantification, weak language, keyword coverage and date consistency. The same resume and target produce the same score every time.</p>
+          <p>They are not averaged. A single blended number would hide which part disagreed. The report shows both and explains the gap.</p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption class="sr-only">Deterministic score weights</caption>
+              <thead>
+                <tr><th scope="col">Area</th><th scope="col">Weight</th><th scope="col">What it looks at</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>ATS compatibility</td><td>20%</td><td>Contact paths, headings, tables, columns, odd characters, extractability</td></tr>
+                <tr><td>Structure</td><td>15%</td><td>Section presence and conventional order</td></tr>
+                <tr><td>Impact</td><td>20%</td><td>Quantification ratio against the level target, bullet count, weak verbs</td></tr>
+                <tr><td>Language</td><td>15%</td><td>Weak verbs, passive voice, buzzwords, first-person pronouns, bullet length</td></tr>
+                <tr><td>Keywords</td><td>20%</td><td>Must-have and level-specific keyword coverage for the target domain</td></tr>
+                <tr><td>Dates</td><td>10%</td><td>Missing dates, gaps, overlaps, future dates, mixed formats</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>AI rubric dimensions</h3>
+          <ul class="check-list check-list-roomy">
+            <li>ATS Compatibility</li>
+            <li>Domain Fit</li>
+            <li>Impact &amp; Metrics</li>
+            <li>Skills Relevance</li>
+            <li>Structure &amp; Formatting</li>
+            <li>Language &amp; Tone</li>
+            <li>Level Appropriateness</li>
+          </ul>
+
+          <h3>What the level changes</h3>
+          <div class="level-grid">
+            {% for level in levels %}
+            <div class="level-card">
+              <p class="panel-label">{{ level.short }}</p>
+              <p>{{ level.rubric }}</p>
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section id="privacy">
+          <h2>Privacy</h2>
+          <p>Uploaded files are read into memory and parsed there. ResuLint does not write the file to disk, does not keep a server-side copy, and does not use a database.</p>
+          <p>The extracted resume text is sent from your browser to Puter for the AI review. That is a third-party service; read Puter's terms before uploading anything sensitive. The static checks run on the Flask server and do not call an external model.</p>
+          <p>Analysis history is stored in your browser's <code>localStorage</code>. It never leaves the browser unless you copy or download a report. Deleting the report from History removes it from this browser.</p>
+          <p>No API keys are included in this project. The browser talks to Puter through its public JavaScript SDK, and Puter handles authentication.</p>
+        </section>
+
+        <section id="stack">
+          <h2>Stack</h2>
+          <div class="stack-grid">
+            <div><p class="panel-label">server</p><p>Python 3.11+, Flask, pdfplumber, python-docx</p></div>
+            <div><p class="panel-label">client</p><p>HTML5, CSS3, vanilla JavaScript ES modules</p></div>
+            <div><p class="panel-label">ai</p><p>Puter.js, <code>puter.ai.chat()</code>, strict JSON validation</p></div>
+            <div><p class="panel-label">storage</p><p>localStorage only. No database.</p></div>
+          </div>
+          <p class="muted">The source is on <a href="{{ github_url }}" rel="noopener noreferrer">GitHub</a>. If the URL is still a placeholder, set <code>RESULINT_GITHUB_URL</code> or edit the link in the template.</p>
+        </section>
+
+        <section id="faq">
+          <h2>Short answers</h2>
+          <details>
+            <summary>Does the AI see my file?</summary>
+            <p>It sees the extracted text, the target domain and level, and the static findings. It does not receive the original file. The text is sent by your browser to Puter.</p>
+          </details>
+          <details>
+            <summary>Why did my score change between runs?</summary>
+            <p>The AI score can move because model output is not deterministic. The linter score should not move for the same text and target. Compare the two if a result feels off.</p>
+          </details>
+          <details>
+            <summary>Can I use it without the AI review?</summary>
+            <p>Yes. If Puter sign-in is blocked or the AI response fails validation twice, the analyze page offers a static-only report with the deterministic findings.</p>
+          </details>
+          <details>
+            <summary>What happens to scanned PDFs?</summary>
+            <p>They are rejected with a clear message. There is no OCR in this version; upload a text-based PDF, DOCX or TXT instead.</p>
+          </details>
+        </section>
+      </article>
+
+      <aside class="about-aside">
+        <div class="panel">
+          <p class="panel-label">at a glance</p>
+          <dl class="stat-list">
+            <div><dt>Linter score</dt><dd>deterministic</dd></div>
+            <div><dt>AI score</dt><dd>rubric judgment</dd></div>
+            <div><dt>History</dt><dd>local only</dd></div>
+            <div><dt>File storage</dt><dd>none</dd></div>
+          </dl>
+        </div>
+        <div class="panel">
+          <p class="panel-label">source</p>
+          <p class="panel-copy">Bug reports and pull requests are welcome.</p>
+          <a class="btn btn-ghost btn-small" href="{{ github_url }}" rel="noopener noreferrer">Open GitHub</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+  {% include "partials/statusbar.html" %}
+  <script type="module" src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+</html>

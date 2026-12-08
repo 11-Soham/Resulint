@@ -1,0 +1,17 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner wrap">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="ResuLint home">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span>resulint</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="{{ url_for('analyze_page') }}"{% if active_page == 'analyze' %} aria-current="page"{% endif %}>analyze</a>
+      <a href="{{ url_for('history_page') }}"{% if active_page == 'history' %} aria-current="page"{% endif %}>history</a>
+      <a href="{{ url_for('about_page') }}"{% if active_page == 'about' %} aria-current="page"{% endif %}>about</a>
+    </nav>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to light theme" title="Toggle theme">
+      <span data-theme-label>theme: dark</span>
+    </button>
+  </div>
+</header>

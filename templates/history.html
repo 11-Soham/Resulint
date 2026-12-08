@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main id="main">
+    <section class="page-head wrap">
+      <p class="eyebrow"><span class="eyebrow-mark">$</span> resulint --history</p>
+      <h1>Past analyses.</h1>
+      <p class="page-lede">Stored in this browser only. No account, no server copy. Select two reports to compare scores and see what moved.</p>
+    </section>
+
+    <div class="wrap history-wrap">
+      <noscript>
+        <div class="panel notice notice-warn">
+          <p><strong>JavaScript is required for history.</strong> Saved reports live in this browser and are listed by a local script. Enable JavaScript and reload this page.</p>
+        </div>
+      </noscript>
+
+      <div class="history-toolbar" data-history-toolbar hidden>
+        <p class="history-count" data-history-count></p>
+        <div class="history-actions">
+          <button class="btn btn-primary btn-small" type="button" data-compare disabled>Compare selected</button>
+          <button class="btn btn-quiet btn-small" type="button" data-clear-selection disabled>Clear selection</button>
+          <button class="btn btn-danger btn-small" type="button" data-clear-history>Clear history</button>
+        </div>
+      </div>
+
+      <div class="history-list" data-history-list></div>
+
+      <section class="empty-state panel" data-history-empty hidden>
+        <p class="eyebrow"><span class="eyebrow-mark">$</span> history --list</p>
+        <h2>No reports yet.</h2>
+        <p>Run an analysis and keep the report to see it here. Deleting browser storage removes this history too.</p>
+        <a class="btn btn-primary btn-small" href="{{ url_for('analyze_page') }}">Analyze a resume</a>
+      </section>
+
+      <section class="compare-panel panel" data-compare-panel hidden aria-labelledby="compare-title">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">compare</p>
+            <h2 id="compare-title">Score diff</h2>
+          </div>
+          <button class="btn btn-quiet btn-small" type="button" data-close-compare>Close</button>
+        </div>
+        <div data-compare-body></div>
+      </section>
+    </div>
+  </main>
+  {% include "partials/statusbar.html" %}
+  <script type="module" src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/history.js') }}"></script>
+</body>
+</html>

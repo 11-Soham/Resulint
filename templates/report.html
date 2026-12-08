@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body class="report-body">
+  {% include "partials/header.html" %}
+  <main id="main">
+    <div class="wrap report-wrap">
+      <noscript>
+        <div class="panel notice notice-warn">
+          <p><strong>JavaScript is required for reports.</strong> ResuLint renders the report in your browser from local history. Enable JavaScript and reload this page.</p>
+        </div>
+      </noscript>
+
+      <section class="report-loading" data-report-loading aria-live="polite">
+        <p class="eyebrow"><span class="eyebrow-mark">$</span> resulint --report</p>
+        <h1>Compiling report.</h1>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line skeleton-short"></div>
+        <div class="skeleton skeleton-block"></div>
+      </section>
+
+      <section class="report-error panel" data-report-error hidden role="alert">
+        <p class="panel-label">error</p>
+        <h1>Report not found.</h1>
+        <p data-report-error-message>This report is not in this browser's history.</p>
+        <div class="error-actions">
+          <a class="btn btn-primary btn-small" href="{{ url_for('analyze_page') }}">Analyze a resume</a>
+          <a class="btn btn-ghost btn-small" href="{{ url_for('history_page') }}">Open history</a>
+        </div>
+      </section>
+
+      <div class="report-layout" data-report hidden>
+        <aside class="report-sidebar" data-report-nav aria-label="Report navigation"></aside>
+        <article class="report-content" data-report-root></article>
+      </div>
+    </div>
+  </main>
+  {% include "partials/statusbar.html" %}
+  <script type="module" src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/report.js') }}"></script>
+</body>
+</html>

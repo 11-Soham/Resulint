@@ -1,0 +1,38 @@
+[
+  {
+    "id": "fresher",
+    "label": "Fresher (0 years / student)",
+    "short": "Fresher",
+    "min_years": 0,
+    "max_years": 0,
+    "page_limit": 1,
+    "word_target": [350, 750],
+    "quant_target": 0.35,
+    "focus": ["projects", "internships", "skills", "education", "potential"],
+    "rubric": "Judge projects, internships, coursework, skills, education and evidence of potential. Lack of full-time experience is expected. Look for shipped work, curiosity, and a clear baseline of technical or domain skill."
+  },
+  {
+    "id": "early",
+    "label": "1–2 years",
+    "short": "1–2 years",
+    "min_years": 1,
+    "max_years": 2,
+    "page_limit": 1,
+    "word_target": [400, 850],
+    "quant_target": 0.5,
+    "focus": ["measurable impact", "technical depth", "growth"],
+    "rubric": "Judge measurable impact, technical depth and growth from a junior baseline. Expect ownership of small-to-medium work, evidence of learning, and at least some outcomes with numbers. Do not reward senior-level scope that is not supported by the resume."
+  },
+  {
+    "id": "mid",
+    "label": "4–5 years",
+    "short": "4–5 years",
+    "min_years": 4,
+    "max_years": 5,
+    "page_limit": 2,
+    "word_target": [500, 1100],
+    "quant_target": 0.6,
+    "focus": ["ownership", "leadership", "scale", "architecture decisions", "outcomes"],
+    "rubric": "Judge ownership, leadership, scale, architecture decisions and business outcomes. Expect evidence of influence beyond individual tasks, trade-offs, mentoring or cross-team work, and quantified results. A task list with no scope or outcomes is a weak signal at this level."
+  }
+]

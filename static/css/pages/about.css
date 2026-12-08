@@ -1,0 +1,99 @@
+/* About page: long-form prose with technical tables and asides. */
+
+.prose-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: var(--space-7);
+  align-items: start;
+  padding-bottom: var(--space-8);
+}
+
+.prose {
+  max-width: 780px;
+}
+
+.prose section {
+  padding: var(--space-6) 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose section:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prose h2 {
+  margin-bottom: var(--space-4);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+}
+
+.prose h3 {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-3);
+}
+
+.prose p {
+  color: var(--muted);
+}
+
+.prose p strong {
+  color: var(--text);
+}
+
+.prose .table-wrap {
+  margin: var(--space-4) 0;
+}
+
+.prose details {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-bottom: var(--space-2);
+}
+
+.prose details summary {
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.prose details p {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-4);
+  font-size: 0.9rem;
+}
+
+.about-aside {
+  position: sticky;
+  top: calc(var(--header-h) + 16px);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.about-aside .panel {
+  padding: var(--space-4);
+}
+
+.about-aside .btn {
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 980px) {
+  .prose-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+
+  .about-aside {
+    position: static;
+    grid-template-columns: 1fr 1fr;
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .about-aside {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main id="main" class="error-page wrap">
+    <div class="terminal error-terminal">
+      <div class="terminal-bar">
+        <span class="terminal-path">resulint --open {{ requested_path }}</span>
+        <span class="terminal-status">exit 404</span>
+      </div>
+      <div class="terminal-body code-lines">
+        <div class="code-line"><span class="sev sev-error">ERROR</span><span class="code-scope">router</span><span class="code-msg">command not found</span></div>
+        <div class="code-line"><span class="code-prompt">&gt;</span><span class="code-msg">looked for <strong>{{ requested_path }}</strong></span></div>
+        <div class="code-line"><span class="code-prompt">&gt;</span><span class="code-msg">no route, no file, no cached report</span></div>
+        <div class="code-line code-line-blank" aria-hidden="true">&nbsp;</div>
+        <div class="code-line"><span class="code-prompt">&gt;</span><span class="code-msg code-cursor">try <a href="{{ url_for('index') }}">cd ~</a> or <a href="{{ url_for('analyze_page') }}">resulint --analyze</a><span class="cursor" aria-hidden="true"></span></span></div>
+      </div>
+    </div>
+    <h1>404</h1>
+    <p class="error-lede">That path does not exist. The linter is fine; the router is not.</p>
+    <div class="error-actions">
+      <a class="btn btn-primary btn-small" href="{{ url_for('index') }}">Back to home</a>
+      <a class="btn btn-ghost btn-small" href="{{ url_for('analyze_page') }}">Analyze a resume</a>
+    </div>
+  </main>
+  {% include "partials/statusbar.html" %}
+  <script type="module" src="{{ url_for('static', filename='js/theme.js') }}"></script>
+</body>
+</html>

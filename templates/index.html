@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main id="main">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-mark">$</span> resume linter / v{{ version }}</p>
+        <h1 class="hero-title" aria-label="Your resume, linted.">
+          <span data-typewriter aria-hidden="true">Your resume, linted.</span><span class="cursor" aria-hidden="true"></span>
+        </h1>
+        <p class="hero-lede">
+          Upload a resume, pick a target, and get output that reads like a compiler:
+          errors, warnings, evidence, and the exact fix. Not another score with no explanation.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="{{ url_for('analyze_page') }}">Analyze a resume <span aria-hidden="true">-&gt;</span></a>
+          <a class="btn btn-ghost" href="#sample-output">See sample output</a>
+        </div>
+        <p class="hero-note">PDF, DOCX or TXT · max 5 MB · the linter needs no account</p>
+      </div>
+
+      <div class="hero-terminal terminal" aria-label="Sample ResuLint output">
+        <div class="terminal-bar">
+          <span class="terminal-path">resulint --analyze resume.pdf</span>
+          <span class="terminal-status">exit 1</span>
+        </div>
+        <div class="terminal-body code-lines" role="img" aria-label="Sample output: an error for a missing email, warnings for weak verbs and low quantification, an info note about buzzwords, and a final score of 64 out of 100.">
+          <div class="code-line"><span class="sev sev-error">ERROR</span><span class="code-scope">contact</span><span class="code-msg">no email found</span></div>
+          <div class="code-line"><span class="sev sev-warn">WARN</span><span class="code-scope">language</span><span class="code-msg">"responsible for" is not an achievement</span></div>
+          <div class="code-line"><span class="sev sev-warn">WARN</span><span class="code-scope">impact</span><span class="code-msg">1 of 7 bullets has a metric</span></div>
+          <div class="code-line"><span class="sev sev-info">INFO</span><span class="code-scope">language</span><span class="code-msg">"team player" is doing no work</span></div>
+          <div class="code-line"><span class="sev sev-warn">WARN</span><span class="code-scope">keywords</span><span class="code-msg">missing: ETL, data visualization, dbt</span></div>
+          <div class="code-line code-line-blank" aria-hidden="true">&nbsp;</div>
+          <div class="code-line"><span class="code-prompt">&gt;</span><span class="code-msg">static score <strong>61</strong> / 100 · coverage <strong>50%</strong></span></div>
+          <div class="code-line"><span class="code-prompt">&gt;</span><span class="code-msg">ai review <strong>64</strong> / 100 · 6 rewrites queued</span></div>
+          <div class="code-line"><span class="code-prompt">&gt;</span><span class="code-msg code-cursor">ready for fixes<span class="cursor" aria-hidden="true"></span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="checks">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-mark">#</span> what it checks</p>
+        <h2>Two layers. One report.</h2>
+        <p class="section-lede">The deterministic layer catches what a parser can prove. The AI layer reads for fit, judgment and level. Neither is allowed to invent experience.</p>
+      </div>
+      <div class="checks-grid">
+        <article class="check-card">
+          <p class="check-index">01</p>
+          <h3>ATS reality</h3>
+          <p>Contact paths, headings, tables, columns, odd characters and whether the text is extractable at all.</p>
+          <ul class="check-list">
+            <li>email, phone, LinkedIn, GitHub</li>
+            <li>section order and missing headings</li>
+            <li>image-only PDF detection</li>
+          </ul>
+        </article>
+        <article class="check-card">
+          <p class="check-index">02</p>
+          <h3>Evidence and language</h3>
+          <p>Weak verbs, passive voice, buzzwords, first-person pronouns and the percentage of bullets that contain a number.</p>
+          <ul class="check-list">
+            <li>bullet length and density</li>
+            <li>quantification ratio</li>
+            <li>date gaps and overlaps</li>
+          </ul>
+        </article>
+        <article class="check-card">
+          <p class="check-index">03</p>
+          <h3>Domain fit</h3>
+          <p>Keyword banks per domain and level, so a data analyst resume is not judged against a frontend bank.</p>
+          <ul class="check-list">
+            <li>must-have vs nice-to-have skills</li>
+            <li>found and missing terms</li>
+            <li>custom domains fall back to a general bank</li>
+          </ul>
+        </article>
+        <article class="check-card">
+          <p class="check-index">04</p>
+          <h3>Level judgment</h3>
+          <p>Freshers are judged on projects and potential. Experienced candidates are judged on ownership, scale and outcomes.</p>
+          <ul class="check-list">
+            <li>fresher: projects, internships, skills</li>
+            <li>1-2 years: impact and growth</li>
+            <li>4-5 years: ownership and architecture</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-split wrap" id="sample-output">
+      <div class="section-copy">
+        <p class="eyebrow"><span class="eyebrow-mark">#</span> sample output</p>
+        <h2>Readable findings. Not a mystery score.</h2>
+        <p>Every issue gets a severity, a section, a quoted line where possible, why it matters, and a fix. The AI review adds the judgment call: what a recruiter sees in six seconds, which bullets are weakest, and what to do today.</p>
+        <ul class="check-list check-list-roomy">
+          <li>Severity filters: ERROR, WARN, INFO</li>
+          <li>Bullet-by-bullet rewrites in diff form</li>
+          <li>Score breakdown across seven dimensions</li>
+          <li>Copy as Markdown, download JSON, print to PDF</li>
+        </ul>
+        <a class="text-link" href="{{ url_for('analyze_page') }}">Run it on your resume <span aria-hidden="true">-&gt;</span></a>
+      </div>
+      <div class="sample-stack">
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="terminal-path">report.md</span>
+            <span class="terminal-status">section: experience</span>
+          </div>
+          <div class="terminal-body diff-block" aria-label="Example bullet rewrite">
+            <div class="diff-line diff-minus"><span class="diff-sign">-</span><span>Responsible for weekly sales reports for the category team</span></div>
+            <div class="diff-line diff-plus"><span class="diff-sign">+</span><span>Automated the weekly sales report, cutting manual prep from 6 hours to 40 minutes for a 4-person category team</span></div>
+            <div class="diff-line diff-plus"><span class="diff-sign">+</span><span>Technique: XYZ · action + measurable result + scope</span></div>
+          </div>
+        </div>
+        <div class="score-strip">
+          <div><span class="score-strip-label">ATS</span><strong>82</strong></div>
+          <div><span class="score-strip-label">Domain fit</span><strong>74</strong></div>
+          <div><span class="score-strip-label">Impact</span><strong>55</strong></div>
+          <div><span class="score-strip-label">Level</span><strong>76</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="how-it-works">
+      <div class="section-head">
+        <p class="eyebrow"><span class="eyebrow-mark">#</span> how it works</p>
+        <h2>Three steps. No dashboard tour.</h2>
+      </div>
+      <ol class="process-grid">
+        <li class="process-step">
+          <span class="process-num">01</span>
+          <h3>Upload</h3>
+          <p>Drop a PDF, DOCX or TXT. The server extracts text in memory and never writes the file to disk.</p>
+        </li>
+        <li class="process-step">
+          <span class="process-num">02</span>
+          <h3>Target</h3>
+          <p>Choose a domain and an experience level. The level changes the rubric, not just the label.</p>
+        </li>
+        <li class="process-step">
+          <span class="process-num">03</span>
+          <h3>Read the diff</h3>
+          <p>Get static findings, an AI review, rewrites, a skills gap and a prioritized action plan.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="cta-band wrap">
+      <div class="cta-copy">
+        <p class="eyebrow"><span class="eyebrow-mark">$</span> next command</p>
+        <h2>Find the errors before a recruiter does.</h2>
+        <p>One upload. One report. Keep it in your browser or throw it away.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="{{ url_for('analyze_page') }}">Analyze a resume <span aria-hidden="true">-&gt;</span></a>
+        <a class="btn btn-ghost" href="{{ url_for('about_page') }}">How scoring works</a>
+      </div>
+    </section>
+  </main>
+  {% include "partials/statusbar.html" %}
+  <script type="module" src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/landing.js') }}"></script>
+</body>
+</html>

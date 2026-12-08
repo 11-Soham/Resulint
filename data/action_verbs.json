@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "strong": [
+    "accelerated", "architected", "automated", "built", "coached", "consolidated",
+    "cut", "delivered", "designed", "diagnosed", "drove", "eliminated", "engineered",
+    "established", "expanded", "forecasted", "generated", "implemented", "improved",
+    "increased", "introduced", "launched", "led", "migrated", "modeled", "negotiated",
+    "optimized", "orchestrated", "owned", "partnered", "reduced", "refactored",
+    "resolved", "scaled", "shipped", "simplified", "streamlined", "tested",
+    "trained", "transformed", "validated"
+  ],
+  "weak": [
+    "responsible for", "worked on", "worked with", "helped", "helped with",
+    "assisted", "assisted with", "participated in", "involved in", "duties included",
+    "tasked with", "was asked to", "was responsible for", "handled", "supported",
+    "contributed to", "part of", "exposed to", "familiar with"
+  ],
+  "buzzwords": [
+    "team player", "hard worker", "hard-working", "passionate", "passion for",
+    "go-getter", "self-starter", "results-driven", "detail-oriented", "dynamic",
+    "proactive", "synergy", "synergies", "leverage", "leveraging", "think outside the box",
+    "wear many hats", "fast-paced environment", "hit the ground running",
+    "rockstar", "ninja", "guru", "thought leader", "value add", "value-add",
+    "best of breed", "game changer", "game-changer", "disruptive", "innovative"
+  ],
+  "clichés": [
+    "seeking a challenging position", "looking for an opportunity to grow",
+    "where I can utilize my skills", "utilize my skills", "proven track record",
+    "excellent communication skills", "strong work ethic", "attention to detail",
+    "ability to work independently and in a team", "works well under pressure"
+  ],
+  "passive_auxiliaries": ["was", "were", "been", "being", "is", "are", "be"],
+  "first_person": ["I", "me", "my", "mine", "we", "our", "us"],
+  "scale_words": [
+    "million", "billion", "thousand", "users", "customers", "clients", "records",
+    "rows", "requests", "transactions", "hours", "days", "weeks", "months",
+    "percent", "countries", "markets", "stores", "tickets", "accounts", "teams"
+  ],
+  "leadership": [
+    "led", "mentored", "managed", "coached", "owned", "drove", "established",
+    "scaled", "coordinated", "directed", "sponsored", "hired", "grew", "built a team"
+  ],
+  "ownership": [
+    "owned", "led", "drove", "architected", "designed", "launched", "built",
+    "established", "introduced", "migrated", "rebuilt", "defined"
+  ],
+  "growth": [
+    "promoted", "improved", "increased", "reduced", "expanded", "learned",
+    "shipped", "launched", "automated", "optimized", "scaled"
+  ]
+}

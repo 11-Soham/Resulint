@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "label": "Data & AI",
+      "domains": [
+        { "id": "data-analytics", "label": "Data Analytics" },
+        { "id": "data-science", "label": "Data Science" },
+        { "id": "machine-learning", "label": "Machine Learning / AI" },
+        { "id": "data-engineering", "label": "Data Engineering" },
+        { "id": "business-intelligence", "label": "Business Intelligence" }
+      ]
+    },
+    {
+      "label": "Software",
+      "domains": [
+        { "id": "frontend", "label": "Frontend Development" },
+        { "id": "backend", "label": "Backend Development" },
+        { "id": "full-stack", "label": "Full-Stack Development" },
+        { "id": "mobile", "label": "Mobile App Development" },
+        { "id": "game-dev", "label": "Game Development" },
+        { "id": "embedded-iot", "label": "Embedded / IoT" },
+        { "id": "qa-automation", "label": "QA / Test Automation" }
+      ]
+    },
+    {
+      "label": "Infra & Security",
+      "domains": [
+        { "id": "devops-cloud", "label": "DevOps / Cloud" },
+        { "id": "cybersecurity", "label": "Cybersecurity" },
+        { "id": "sre", "label": "Site Reliability Engineering" },
+        { "id": "networking", "label": "Networking" }
+      ]
+    },
+    {
+      "label": "Design & Product",
+      "domains": [
+        { "id": "ui-ux", "label": "UI/UX Design" },
+        { "id": "product-design", "label": "Product Design" },
+        { "id": "graphic-design", "label": "Graphic Design" },
+        { "id": "product-management", "label": "Product Management" },
+        { "id": "project-management", "label": "Project Management" }
+      ]
+    },
+    {
+      "label": "Business",
+      "domains": [
+        { "id": "digital-marketing", "label": "Digital Marketing" },
+        { "id": "technical-writing", "label": "Content / Technical Writing" },
+        { "id": "sales", "label": "Sales / Business Development" },
+        { "id": "hr-talent", "label": "HR / Talent" },
+        { "id": "finance-accounting", "label": "Finance / Accounting" },
+        { "id": "operations", "label": "Operations" },
+        { "id": "consulting", "label": "Consulting" }
+      ]
+    }
+  ],
+  "custom": {
+    "id": "custom",
+    "label": "Other (type your own)"
+  }
+}

@@ -1,0 +1,55 @@
+/* Terminal-style 404 page. */
+
+.error-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--header-h) - var(--status-h));
+  padding-top: var(--space-7);
+  padding-bottom: var(--space-7);
+}
+
+.error-terminal {
+  max-width: 820px;
+  margin-bottom: var(--space-6);
+}
+
+.error-terminal .terminal-body {
+  font-size: 0.82rem;
+}
+
+.error-terminal .code-line {
+  grid-template-columns: 2.2ch 6.2ch 8ch minmax(0, 1fr);
+}
+
+.error-page h1 {
+  margin-bottom: var(--space-2);
+  color: var(--text-strong);
+  font-size: clamp(4rem, 12vw, 8rem);
+  letter-spacing: -0.09em;
+  line-height: 0.9;
+}
+
+.error-lede {
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+.error-page .error-actions {
+  margin-top: var(--space-5);
+}
+
+@media (max-width: 560px) {
+  .error-terminal .terminal-body {
+    font-size: 0.68rem;
+    padding: var(--space-3);
+  }
+
+  .error-terminal .code-line {
+    grid-template-columns: 2.2ch 6ch minmax(0, 1fr);
+  }
+
+  .error-terminal .code-scope {
+    display: none;
+  }
+}

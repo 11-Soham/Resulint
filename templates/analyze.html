@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  {% include "partials/head.html" %}
+</head>
+<body>
+  {% include "partials/header.html" %}
+  <main id="main">
+    <section class="page-head wrap">
+      <p class="eyebrow"><span class="eyebrow-mark">$</span> resulint --analyze</p>
+      <h1>Point the linter at a resume.</h1>
+      <p class="page-lede">The static checks run on the server. The AI review runs in your browser through Puter. You will be asked to sign in once, and no API key is stored here.</p>
+    </section>
+
+    <div class="wrap">
+      <div class="terminal terminal-filebar">
+        <div class="terminal-bar">
+          <span class="terminal-path">resulint --analyze <span data-terminal-file>resume.pdf</span></span>
+          <span class="terminal-status" data-terminal-status>waiting for input</span>
+        </div>
+      </div>
+
+      <noscript>
+        <div class="panel notice notice-warn">
+          <p><strong>JavaScript is required to analyze a resume.</strong> The upload, static checks and report rendering run in your browser. Enable JavaScript and reload this page.</p>
+        </div>
+      </noscript>
+
+      <div class="analyze-layout">
+        <form class="analyze-form" id="analyze-form" novalidate>
+          <fieldset class="form-step">
+            <legend><span class="step-index">01</span> Upload</legend>
+            <div class="field">
+              <div class="field-head">
+                <label for="resume-file">Resume file</label>
+                <span class="field-meta">PDF · DOCX · TXT · 5 MB max</span>
+              </div>
+              <label class="dropzone" data-dropzone for="resume-file">
+                <input class="sr-only" id="resume-file" name="resume" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" required>
+                <span class="dropzone-icon" aria-hidden="true">[ + ]</span>
+                <span class="dropzone-title">Drop a resume here</span>
+                <span class="dropzone-hint">or click to browse. One file. No cloud storage.</span>
+              </label>
+              <div class="file-card" data-file-card hidden>
+                <div class="file-card-main">
+                  <span class="file-type" data-file-type>PDF</span>
+                  <div>
+                    <p class="file-name" data-file-name></p>
+                    <p class="file-meta" data-file-meta></p>
+                  </div>
+                </div>
+                <button class="btn btn-quiet btn-small" type="button" data-remove-file>Remove</button>
+              </div>
+              <p class="field-error" data-file-error role="alert" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step">
+            <legend><span class="step-index">02</span> Target</legend>
+            <div class="field-grid">
+              <div class="field">
+                <label for="domain">Domain</label>
+                <select id="domain" name="domain" required>
+                  <option value="">Select a domain</option>
+                  {% for group in domain_groups %}
+                  <optgroup label="{{ group.label }}">
+                    {% for domain in group.domains %}
+                    <option value="{{ domain.id }}" data-group="{{ group.label }}">{{ domain.label }}</option>
+                    {% endfor %}
+                  </optgroup>
+                  {% endfor %}
+                  <option value="custom">Other (type your own)</option>
+                </select>
+                <p class="field-hint">The rule engine uses a keyword bank for this domain.</p>
+              </div>
+              <div class="field">
+                <label for="level">Experience level</label>
+                <select id="level" name="level" required>
+                  <option value="">Select a level</option>
+                  {% for level in levels %}
+                  <option value="{{ level.id }}" data-focus="{{ level.focus | join(' · ') }}">{{ level.label }}</option>
+                  {% endfor %}
+                </select>
+                <p class="field-hint" data-level-note>Level changes the rubric, not just the label.</p>
+              </div>
+            </div>
+            <div class="field custom-domain" data-custom-domain hidden>
+              <label for="custom-domain">Target role or domain</label>
+              <input id="custom-domain" name="custom_domain" type="text" maxlength="60" autocomplete="off" placeholder="e.g. Climate data analyst">
+              <p class="field-hint">Custom domains use the general keyword bank. The AI review still adapts to the role.</p>
+            </div>
+          </fieldset>
+
+          <div class="form-submit">
+            <p class="field-error" data-form-error role="alert" hidden></p>
+            <button class="btn btn-primary btn-wide" id="analyze-button" type="submit" disabled>
+              <span data-submit-label>Analyze resume</span>
+              <span aria-hidden="true">-&gt;</span>
+            </button>
+            <p class="privacy-note">
+              Files are parsed in memory and never saved to disk. The extracted text is sent to Puter for the AI review.
+              Analysis history stays in this browser. <a href="{{ url_for('about_page') }}#privacy">Privacy details</a>.
+            </p>
+          </div>
+        </form>
+
+        <aside class="analyze-aside">
+          <section class="panel">
+            <p class="panel-label">what happens</p>
+            <ol class="mini-steps">
+              <li><span>01</span> Extract text from the file</li>
+              <li><span>02</span> Detect sections and contact paths</li>
+              <li><span>03</span> Run ATS and language checks</li>
+              <li><span>04</span> Send the text and findings to Puter</li>
+              <li><span>05</span> Merge both layers into one report</li>
+            </ol>
+          </section>
+          <section class="panel">
+            <p class="panel-label">privacy</p>
+            <p class="panel-copy">The server never writes your file to disk. The extracted text is sent to Puter for the AI review. The final report is stored in localStorage only if you keep it.</p>
+            <p class="panel-copy muted">Do not upload a resume with information you are not comfortable sending to an AI provider.</p>
+          </section>
+          <section class="panel">
+            <p class="panel-label">before you upload</p>
+            <ul class="check-list">
+              <li>Use a text-based PDF, not a scan</li>
+              <li>Keep it to the level's page target</li>
+              <li>Have one clear target role in mind</li>
+            </ul>
+          </section>
+        </aside>
+      </div>
+
+      <section class="progress-panel panel" data-progress hidden aria-live="polite" aria-labelledby="progress-title">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">analysis</p>
+            <h2 id="progress-title">Running checks</h2>
+          </div>
+          <span class="progress-elapsed" data-elapsed>0:00</span>
+        </div>
+        <ol class="steps" data-steps>
+          <li data-step="extract"><span class="step-mark" aria-hidden="true">[ ]</span><span>Extracting text</span></li>
+          <li data-step="sections"><span class="step-mark" aria-hidden="true">[ ]</span><span>Parsing sections</span></li>
+          <li data-step="rules"><span class="step-mark" aria-hidden="true">[ ]</span><span>Running ATS checks</span></li>
+          <li data-step="ai"><span class="step-mark" aria-hidden="true">[ ]</span><span>Running AI review</span></li>
+          <li data-step="compile"><span class="step-mark" aria-hidden="true">[ ]</span><span>Compiling report</span></li>
+        </ol>
+        <div class="progress-track" aria-hidden="true"><span data-progress-bar></span></div>
+        <p class="progress-status" data-progress-status>Waiting for input.</p>
+      </section>
+
+      <section class="error-panel panel" data-error hidden role="alert" aria-labelledby="error-title">
+        <p class="panel-label">error</p>
+        <h2 id="error-title" data-error-title>Something broke.</h2>
+        <p data-error-message></p>
+        <div class="error-actions" data-error-actions>
+          <button class="btn btn-primary btn-small" type="button" data-retry-ai hidden>Retry AI review</button>
+          <button class="btn btn-ghost btn-small" type="button" data-signin hidden>Sign in to Puter</button>
+          <button class="btn btn-ghost btn-small" type="button" data-static-report hidden>View static-only report</button>
+          <button class="btn btn-quiet btn-small" type="button" data-start-over>Start over</button>
+        </div>
+        <details class="error-details" data-error-details hidden>
+          <summary>Technical detail</summary>
+          <pre data-error-detail></pre>
+        </details>
+      </section>
+    </div>
+  </main>
+  {% include "partials/statusbar.html" %}
+  <script type="application/json" id="levels-config">{{ levels | tojson }}</script>
+  <script src="https://js.puter.com/v2/"></script>
+  <script type="module" src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='js/analyze.js') }}"></script>
+</body>
+</html>
