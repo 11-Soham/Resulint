@@ -98,7 +98,7 @@ stored in this repository.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `RESULINT_GITHUB_URL` | `https://github.com/your-username/resulint` | Source link on the About page |
+| `RESULINT_GITHUB_URL` | `https://github.com/11-Soham/Resulint` | Source link on the About page |
 | `PORT` | `5000` | Flask port |
 | `FLASK_DEBUG` | `0` | Set to `1` for the Flask debugger |
 
