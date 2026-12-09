@@ -105,7 +105,7 @@ stored in this repository.
 Set the repository URL before publishing:
 
 ```powershell
-$env:RESULINT_GITHUB_URL = "https://github.com/your-name/resulint"
+$env:RESULINT_GITHUB_URL = "https://github.com/11-Soham/Resulint"
 python app.py
 ```
 
